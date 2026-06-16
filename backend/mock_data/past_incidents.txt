@@ -1,0 +1,74 @@
+PAST INCIDENT: INC0011203
+Date Opened: 2026-03-14 09:22 IST | Date Resolved: 2026-03-14 11:47 IST
+Resolved By: Rajan Patel — Desktop Support L2
+Resolution Time: 2 hours 25 minutes | Priority: P2 | Category: Software
+Department: Finance | Affected Users: 4
+---
+Title: Outlook crashes immediately after Windows update for 4 Finance users
+Description: Finance team reported 4 machines where Outlook crashes immediately on launch with no error dialog. Issue appeared after automated overnight Windows Update run at 02:00.
+Root Cause: Windows Update KB5034441 corrupted Outlook MAPI profile on 4 Finance machines.
+Resolution Applied: Ran Quick Repair via Control Panel > Microsoft 365 on all 4 machines (KB0004521). Each machine took approximately 45 minutes. All users confirmed Outlook working by 11:47.
+Follow-up: KB5034441 flagged in WSUS for suppression on remaining 36 machines pending Microsoft patch rollup.
+---
+Lessons Learned: Finance machines should be on deferred Windows Update ring to avoid business-hour disruption.
+
+---
+
+PAST INCIDENT: INC0010876
+Date Opened: 2026-02-28 14:05 IST | Date Resolved: 2026-02-28 15:12 IST
+Resolved By: Rajan Patel — Desktop Support L2
+Resolution Time: 1 hour 7 minutes | Priority: P3 | Category: Software
+Department: Engineering | Affected Users: 1
+---
+Title: Microsoft Teams not launching after Windows update
+Description: Senior engineer reports Teams shows splash screen then silently closes. No error dialog. Issue appeared after manual Windows Update run.
+Root Cause: Windows Update corrupted Teams local app data cache directory.
+Resolution Applied: Deleted Teams cache folder at %AppData%\Microsoft\Teams (kept Backgrounds folder). Teams downloaded fresh cache on next launch and opened normally.
+---
+
+PAST INCIDENT: INC0009543
+Date Opened: 2025-12-10 10:15 IST | Date Resolved: 2025-12-10 10:48 IST
+Resolved By: Meera Shah — Desktop Support L1
+Resolution Time: 33 minutes | Priority: P3 | Category: Software
+Department: HR | Affected Users: 1
+---
+Title: Outlook credential loop for single HR user
+Description: HR executive unable to access Outlook — keeps asking for credentials, never accepts them.
+Root Cause: Cached Exchange credentials in Windows Credential Manager expired after Active Directory password reset performed the previous day.
+Resolution Applied: Opened Windows Credential Manager > Windows Credentials tab > removed all entries containing Exchange and outlook.office365. Relaunched Outlook — user entered new credentials, accepted on first attempt.
+---
+
+PAST INCIDENT: INC0012100
+Date Opened: 2026-05-02 08:30 IST | Date Resolved: 2026-05-02 11:35 IST
+Resolved By: Network Operations Team
+Resolution Time: 3 hours 5 minutes | Priority: P1 | Category: Network
+Department: All (Remote Workers) | Affected Users: 8
+---
+Title: FortiClient VPN stuck at 98% for 8 remote users — unable to connect from home networks
+Description: 8 remote workers reported FortiClient VPN unable to connect since 08:00. Progress bar reaches 98% then shows "Timeout" error. Corporate LAN users unaffected.
+Root Cause: FortiClient client version mismatch with updated VPN gateway firmware (v7.2 client vs v7.4 gateway).
+Resolution Applied: Emergency upgrade of FortiClient from v7.0.x to v7.2.4 deployed via MDM remote policy push to 8 affected machines. VPN gateway SSL certificate also renewed as part of maintenance. All users confirmed connected by 11:35.
+---
+
+PAST INCIDENT: INC0008991
+Date Opened: 2025-10-20 09:00 IST | Date Resolved: 2025-10-20 09:40 IST
+Resolved By: Rajan Patel — Desktop Support L2
+Resolution Time: 40 minutes | Priority: P2 | Category: Software
+Department: Finance | Affected Users: 1
+---
+Title: Excel crashes on specific file open for Finance manager
+Description: Finance head unable to open quarterly report file — Excel shows loading animation then immediately crashes to desktop.
+Root Cause: Excel add-in conflict (Zebra BI) after Office 365 automatic channel update changed add-in API compatibility.
+Resolution Applied: Disabled Zebra BI add-in via Excel Options > Add-ins > COM Add-ins > uncheck Zebra BI. File opened successfully. Notified Zebra BI vendor — compatibility patch released following week.
+---
+
+PAST INCIDENT: INC0007654
+Date Opened: 2025-08-14 11:00 IST | Date Resolved: 2025-08-14 14:30 IST
+Resolved By: Network Operations Team
+Resolution Time: 3 hours 30 minutes | Priority: P1 | Category: Network
+Department: Production Floor | Affected Users: 50+
+---
+Title: All production floor network printers offline — print jobs queuing
+Description: All 12 printers on production floor showing as offline in print queue. Print jobs accumulating since morning shift start. Barcode label printers also affected, halting dispatch operations.
+Root Cause: Print Spooler service on print server crashed after automated Windows restart during patching window. Service did not auto-restart due to corrupted recovery settings.
+Resolution Applied: Restarted Print Spooler service manually on print server. Validated printer drivers and re-shared queues. All 12 printers online by 14:30. Windows Update maintenance window adjusted to 01:00-03:00 to avoid shift overlap.

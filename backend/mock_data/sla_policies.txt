@@ -1,0 +1,102 @@
+IT SERVICE DESK — SLA POLICY DOCUMENT
+AWL Agri Business Limited | IT Division
+Version: 2.1 | Effective Date: 2026-01-01 | Approved By: Head of IT
+
+=======================================================
+PRIORITY LEVELS AND TARGET RESOLUTION TIMES
+=======================================================
+
+P1 — CRITICAL
+  Response Time Target: 15 minutes
+  Resolution Time Target: 1 hour
+  When to use:
+    - Complete system or application outage with no workaround
+    - 10 or more users affected simultaneously
+    - Business-critical service failure (ERP/SAP, production systems, internet, email servers)
+    - Senior leadership (Director level and above) completely blocked from working
+    - Security incident or data breach
+  Escalation Rule: Notify IT Manager within 30 minutes if unresolved. Notify CIO if still unresolved at 45 minutes.
+
+P2 — HIGH
+  Response Time Target: 30 minutes
+  Resolution Time Target: 4 hours
+  When to use:
+    - Major functionality impaired for 3 to 9 users
+    - Department-critical service degraded (email client, VPN, shared network drives)
+    - Any user in Finance, HR, Production, or Executive departments affected by ANY issue
+    - Issue preventing a user from performing their primary job function
+    - SLA-tracked service showing degraded performance
+  Escalation Rule: Flag to IT Supervisor if unresolved at the 2-hour mark.
+
+P3 — MEDIUM
+  Response Time Target: 2 hours
+  Resolution Time Target: 8 hours
+  When to use:
+    - Partial functionality affected for 1-2 non-critical users
+    - Non-urgent issue with an available workaround
+    - Software configuration, minor access requests, peripheral issues
+    - Issues that are inconvenient but do not block core work
+  Escalation Rule: Standard FIFO queue. Escalate only if SLA will be breached.
+
+P4 — LOW
+  Response Time Target: 4 hours
+  Resolution Time Target: 24 hours
+  When to use:
+    - Minor cosmetic or informational requests
+    - Scheduled or planned work with no time pressure
+    - How-to questions and user guidance requests
+    - New equipment setup with advance notice
+  Escalation Rule: No automatic escalation. Review at weekly ticket review.
+
+=======================================================
+DEPARTMENT PRIORITY ESCALATION RULES
+=======================================================
+
+The following departments automatically escalate all tickets by ONE priority level
+regardless of the ticket's initial classification:
+
+  - Finance Department:    P4 → P3, P3 → P2, P2 → P1
+  - HR Department:         P4 → P3, P3 → P2, P2 → P1
+  - Production Floor:      P4 → P3, P3 → P2, P2 → P1
+  - Executive / C-Suite:   All tickets treated as P1 regardless of category
+  - Senior Leadership (Director+): P3 → P2, P2 → P1
+
+Rationale: These departments directly impact business revenue, compliance, and operations.
+Even a minor inconvenience for Finance staff at month-end or a production floor printer issue
+can have outsized business impact.
+
+=======================================================
+BUSINESS HOURS AND AFTER-HOURS POLICY
+=======================================================
+
+Business Hours: Monday through Saturday, 09:00 to 18:30 IST
+Public Holidays: As per AWL holiday calendar published annually
+
+SLA Clock Behaviour:
+- SLA clock runs continuously during business hours
+- SLA clock PAUSES between 18:30 and 09:00 on weekdays
+- SLA clock PAUSES on Sundays and declared public holidays
+- P1 incidents: SLA clock NEVER pauses — 24x7 coverage required
+
+After-Hours Emergency (P1 only):
+- Contact on-call IT engineer via mobile (number in IT emergency contacts list)
+- On-call engineer must respond within 1 hour of contact
+- All after-hours P1 incidents must be documented in ServiceNow by 10:00 the next business day
+
+=======================================================
+RESOLUTION QUALITY STANDARDS
+=======================================================
+
+Every resolved incident must include in the resolution notes:
+  1. Root cause — what specifically caused the issue
+  2. Fix applied — what was done to resolve it
+  3. KB article referenced — which KB article was used (or note if new article was created)
+  4. User confirmation — explicit confirmation from affected user that issue is resolved
+  5. Preventive action — what was done or recommended to prevent recurrence
+
+P1 and P2 follow-up: L2 engineer must check in with user within 24 hours of resolution.
+
+Knowledge Base Maintenance:
+- Any novel resolution not covered by existing KB article must result in a new article within 48 hours
+- KB articles must be reviewed every 6 months for accuracy
+- Technicians resolving the same type of incident 3+ times must create a KB article

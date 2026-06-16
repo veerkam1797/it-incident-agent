@@ -1,0 +1,109 @@
+KB ARTICLE: KB0004521
+Title: Outlook Repair After Windows Update
+Category: Software / Microsoft Office
+Last Updated: 2026-01-15
+---
+Symptoms: Outlook crashes on launch, MAPI errors, profile corruption following Windows updates.
+Error messages: "Cannot start Microsoft Outlook. Cannot open the Outlook window."
+---
+Resolution Steps:
+1. Open Control Panel > Programs and Features (or Apps & Features in Settings)
+2. Find Microsoft 365 Apps for Enterprise and click Modify/Change
+3. Select "Quick Repair" first — takes about 10 minutes, no internet required
+4. If Quick Repair does not resolve, select "Online Repair" — allow 30-45 minutes
+5. Restart computer after repair completes
+6. Test Outlook — if still failing, proceed to KB0003874 (create new Outlook profile)
+---
+Applies To: Microsoft 365, Outlook 2019, Outlook 2016 on Windows 10/11
+Common Triggers: Windows cumulative updates, .NET framework updates, Group Policy changes
+
+---
+
+KB ARTICLE: KB0003874
+Title: Creating a New Outlook Profile
+Category: Software / Microsoft Office
+Last Updated: 2025-11-20
+---
+Symptoms: Outlook launch loop, profile corruption, "Cannot open the Outlook window" errors, credentials loop.
+---
+Resolution Steps:
+1. Close Outlook completely — check Task Manager for OUTLOOK.EXE and end all instances
+2. Open Control Panel > Mail (Microsoft Outlook) > Show Profiles
+3. Click Add, enter a descriptive profile name (e.g., "Default_New_2026")
+4. Enter the user's corporate email address and click Next — Exchange/M365 will auto-configure
+5. Wait for configuration to complete (2-3 minutes on corporate LAN, longer on VPN)
+6. Under "Always use this profile", select the new profile from the dropdown
+7. Open Outlook and verify email sends/receives correctly
+8. After confirming new profile works for 24 hours, old profile may be deleted
+---
+Notes: Old profile is preserved under Show Profiles. Never delete old profile immediately — user may need it for calendar data recovery.
+
+---
+
+KB ARTICLE: KB0004889
+Title: Windows Update KB5034441 Known Compatibility Issues
+Category: Software / Windows Updates
+Last Updated: 2026-04-10
+---
+Affected Software:
+- Microsoft Outlook (all versions): MAPI profile corruption causing immediate crash on launch
+- Adobe Acrobat Reader DC: Crash on PDF open, "There was an error opening this document"
+- Some USB audio drivers: Device not recognized after restart
+---
+Immediate Workaround:
+1. Uninstall KB5034441:
+   Settings > Windows Update > Update History > Uninstall Updates
+   Find "Update for Microsoft Windows (KB5034441)" and click Uninstall, then restart
+2. To prevent automatic reinstallation: use "Show or hide updates" troubleshooter
+   (download wushowhide.diagcab from Microsoft support site)
+---
+Permanent Fix:
+Microsoft released KB5036893 (April 2026 cumulative update) which resolves the Outlook MAPI conflict.
+Install KB5036893 via Windows Update to apply the permanent fix without removing KB5034441.
+This is the recommended path for all affected machines.
+---
+Affected Machines at AWL: Approximately 40 machines in Finance, HR, and Production floors identified in May 2026 audit.
+
+---
+
+KB ARTICLE: KB0005102
+Title: FortiClient VPN Stuck at 98% — Connectivity Troubleshooting
+Category: Network / VPN
+Last Updated: 2026-02-28
+---
+Symptoms: FortiClient VPN connects to 98% then times out or hangs on external networks (home/public WiFi).
+Corporate LAN connections are typically unaffected.
+---
+Resolution Steps:
+1. Close FortiClient completely (right-click system tray > Quit, not just minimize)
+2. Relaunch FortiClient and retry — resolves transient DNS/handshake issues 60% of the time
+3. Check Windows Firewall: ensure FortiClient.exe has inbound AND outbound exceptions
+4. Verify FortiClient version: gateway expects v7.2.x — check Help > About in FortiClient
+   If outdated, download FortiClient v7.2.4 from IT portal (intranet > IT Downloads)
+5. Advanced fallback: use OpenConnect via WSL for urgent access while waiting for upgrade
+   - Install: sudo apt install openconnect
+   - Connect: sudo openconnect vpn.awl.co.in --user=<username>
+---
+Root Cause History: Most occurrences caused by FortiClient version mismatch with VPN gateway firmware updates.
+Last major outage: INC0012100 (May 2026) — 8 remote users affected, resolved by v7.2.4 upgrade.
+
+---
+
+KB ARTICLE: KB0005440
+Title: User Cannot Login — Account Locked or Password Expired
+Category: Identity / Active Directory
+Last Updated: 2025-09-05
+---
+Symptoms: "Your account has been locked out", "Your password has expired", credential loop on Windows login.
+---
+Resolution Steps:
+1. Log into Active Directory Users and Computers (ADUC) as IT admin
+2. Locate user account — verify it is locked (padlock icon or Account tab > Account is locked out)
+3. If locked: Account tab > uncheck "Account is locked out" > Apply > OK
+4. If password expired: right-click user > Reset Password > check "User must change password at next logon"
+5. For Azure AD / Entra ID accounts: Entra Admin Center > Users > find user > Authentication methods > Reset password
+6. Advise user to change password while connected to corporate WiFi or VPN so AD sync completes
+7. Test login — if still failing after unlock/reset, check for duplicate SPN or UPN conflict
+---
+SLA Note: Any identity issue that completely blocks a user from working should be treated as P2 minimum.
+Finance and HR staff blocked from login: escalate to P1 immediately.
